@@ -69,9 +69,13 @@ variable "admin_username" {
 }
 
 variable "monthly_budget_usd" {
+  # Raised 15 → 20 on 2026-12-01: real steady-state cost is ~$15.75/mo (compute
+  # + public IPv4 + EBS + Route53 in São Paulo), so a $15 cap auto-stopped the
+  # box every month and it stayed down until manually restarted. $20 gives
+  # headroom above the real cost while still catching genuine runaway.
   description = "Monthly cost budget: alerts at 80%/100% and auto-stops EC2 at 100%."
   type        = number
-  default     = 15
+  default     = 20
 }
 
 variable "app_instance_id" {
